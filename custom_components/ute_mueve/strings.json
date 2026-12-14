@@ -1,0 +1,178 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your UTE Mueve account",
+        "description": "Enter your Uruguayan ID (CI) and Mi UTE / UTE Mueve password. Your credentials are used to obtain an OAuth2 token with automatic refresh.",
+        "data": {
+          "ci": "Uruguayan ID (CI)",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate UTE Mueve",
+        "description": "Your UTE session for CI {ci_masked} expired or was rejected. Please enter your password again.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Update UTE Mueve credentials",
+        "description": "Enter the updated Mi UTE / UTE Mueve password for CI {ci_masked}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_ci": "Invalid Uruguayan ID (CI) check digit.",
+      "invalid_auth": "Invalid CI or password.",
+      "cannot_connect": "Unable to reach UTE servers. Please try again later.",
+      "rate_limited": "UTE rate limit reached. Wait one minute and try again.",
+      "unknown": "Unexpected error while connecting to UTE Mueve."
+    },
+    "abort": {
+      "already_configured": "This UTE Mueve account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "Credentials updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "UTE Mueve options",
+        "description": "Adjust how often Home Assistant polls UTE Mueve for updates.",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active_remote_charge": {
+        "name": "Active remote charge"
+      }
+    },
+    "sensor": {
+      "enabled_networks": {
+        "name": "Enabled networks"
+      },
+      "card_status": {
+        "name": "Card status"
+      },
+      "energy_today": {
+        "name": "Energy today"
+      },
+      "energy_month": {
+        "name": "Energy this month"
+      },
+      "energy_year": {
+        "name": "Energy this year"
+      },
+      "cost_today": {
+        "name": "Cost today"
+      },
+      "cost_month": {
+        "name": "Cost this month"
+      },
+      "cost_year": {
+        "name": "Cost this year"
+      },
+      "renewable_month": {
+        "name": "Renewable energy this month"
+      },
+      "renewable_year": {
+        "name": "Renewable energy this year"
+      }
+    }
+  },
+  "services": {
+    "get_energy_summary": {
+      "name": "Get energy summary",
+      "description": "Query aggregated public charging energy (kWh), renewable share, and billed cost (UYU) from UTE Mueve for a date range.",
+      "fields": {
+        "start_date": {
+          "name": "Start date",
+          "description": "Range start in YYYY-MM-DD (or YYYY-MM-DDTHH:MM:SS) format."
+        },
+        "end_date": {
+          "name": "End date",
+          "description": "Range end in YYYY-MM-DD (or YYYY-MM-DDTHH:MM:SS) format."
+        },
+        "card_ids": {
+          "name": "RFID card IDs",
+          "description": "Optional list of RFID card IDs belonging to your account. Defaults to all cards registered under the account."
+        },
+        "config_entry_id": {
+          "name": "Account config entry",
+          "description": "Optional config entry ID when multiple UTE Mueve accounts are configured."
+        }
+      }
+    },
+    "find_nearest_station": {
+      "name": "Find nearest station",
+      "description": "Find the closest UTE Mueve public charging station to the provided GPS coordinates using the cached public station catalog.",
+      "fields": {
+        "latitude": {
+          "name": "Latitude",
+          "description": "WGS84 latitude in decimal degrees."
+        },
+        "longitude": {
+          "name": "Longitude",
+          "description": "WGS84 longitude in decimal degrees."
+        },
+        "max_distance_m": {
+          "name": "Maximum distance (m)",
+          "description": "Maximum search radius in meters."
+        },
+        "force_refresh": {
+          "name": "Force refresh",
+          "description": "Force refreshing the station catalog from UTE (subject to a minimum 5-minute cooldown)."
+        },
+        "config_entry_id": {
+          "name": "Account config entry",
+          "description": "Optional config entry ID when multiple UTE Mueve accounts are configured."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "UTE Mueve authentication failed. Please re-authenticate the integration."
+    },
+    "rate_limited": {
+      "message": "UTE Mueve rate limit reached. Polling will automatically retry after the cooldown."
+    },
+    "update_failed": {
+      "message": "Error communicating with UTE Mueve: {error}"
+    },
+    "no_loaded_entry": {
+      "message": "No UTE Mueve integration instance is currently loaded."
+    },
+    "entry_not_found": {
+      "message": "UTE Mueve config entry {entry_id} was not found or is not loaded."
+    },
+    "multiple_entries": {
+      "message": "Multiple UTE Mueve accounts are configured; specify 'config_entry_id'."
+    },
+    "invalid_card_ids": {
+      "message": "One or more requested RFID card IDs do not belong to this account: {card_ids}"
+    },
+    "no_cards": {
+      "message": "No RFID cards are registered under this UTE Mueve account."
+    },
+    "invalid_date_range": {
+      "message": "'start_date' must be earlier than or equal to 'end_date'."
+    },
+    "date_range_too_large": {
+      "message": "Requested date range exceeds the maximum allowed span of {max_days} days."
+    },
+    "energy_query_failed": {
+      "message": "Failed to query UTE Mueve energy summary: {error}"
+    },
+    "station_query_failed": {
+      "message": "Failed to query UTE Mueve station catalog: {error}"
+    }
+  }
+}

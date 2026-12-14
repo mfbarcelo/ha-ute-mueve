@@ -1,0 +1,12 @@
+{
+  "domain": "ute_mueve",
+  "name": "UTE Mueve",
+  "codeowners": ["@mfbarcelo"],
+  "config_flow": true,
+  "documentation": "https://github.com/mfbarcelo/ha-ute-mueve",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mfbarcelo/ha-ute-mueve/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "active_remote_charge": {
+        "default": "mdi:ev-plug-type2",
+        "state": {
+          "on": "mdi:battery-charging"
+        }
+      }
+    },
+    "sensor": {
+      "enabled_networks": {
+        "default": "mdi:lan-connect"
+      },
+      "card_status": {
+        "default": "mdi:card-account-details"
+      },
+      "energy_today": {
+        "default": "mdi:ev-station"
+      },
+      "energy_month": {
+        "default": "mdi:ev-station"
+      },
+      "energy_year": {
+        "default": "mdi:ev-station"
+      },
+      "cost_today": {
+        "default": "mdi:cash"
+      },
+      "cost_month": {
+        "default": "mdi:cash"
+      },
+      "cost_year": {
+        "default": "mdi:cash-multiple"
+      },
+      "renewable_month": {
+        "default": "mdi:leaf"
+      },
+      "renewable_year": {
+        "default": "mdi:leaf"
+      }
+    }
+  },
+  "services": {
+    "get_energy_summary": {
+      "service": "mdi:chart-box"
+    },
+    "find_nearest_station": {
+      "service": "mdi:map-marker-radius"
+    }
+  }
+}

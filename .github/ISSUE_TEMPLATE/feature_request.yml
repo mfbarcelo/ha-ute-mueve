@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a new feature or improvement for UTE Mueve.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the feature
+      description: What problem would this solve or what capability would it add?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Examples, use cases, or relevant UTE Mueve API details.
