@@ -1,0 +1,178 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar cuenta UTE Mueve",
+        "description": "Ingresá tu Cédula de Identidad (CI) uruguaya y tu contraseña de Mi UTE / UTE Mueve. Las credenciales se utilizan para obtener un token OAuth2 con renovación automática.",
+        "data": {
+          "ci": "Cédula de Identidad (CI)",
+          "password": "Contraseña"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticar UTE Mueve",
+        "description": "Tu sesión de UTE para la CI {ci_masked} venció o fue rechazada. Ingresá nuevamente tu contraseña.",
+        "data": {
+          "password": "Contraseña"
+        }
+      },
+      "reconfigure": {
+        "title": "Actualizar credenciales de UTE Mueve",
+        "description": "Ingresá la contraseña actualizada de Mi UTE / UTE Mueve para la CI {ci_masked}.",
+        "data": {
+          "password": "Contraseña"
+        }
+      }
+    },
+    "error": {
+      "invalid_ci": "Dígito verificador de cédula uruguaya inválido.",
+      "invalid_auth": "CI o contraseña incorrectos.",
+      "cannot_connect": "No se pudo conectar con los servidores de UTE. Intentá más tarde.",
+      "rate_limited": "Se alcanzó el límite de consultas de UTE. Esperá un minuto e intentá de nuevo.",
+      "unknown": "Error inesperado al conectar con UTE Mueve."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de UTE Mueve ya está configurada.",
+      "reauth_successful": "Reautenticación completada correctamente.",
+      "reconfigure_successful": "Credenciales actualizadas correctamente."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de UTE Mueve",
+        "description": "Configurá con qué frecuencia Home Assistant consulta UTE Mueve.",
+        "data": {
+          "scan_interval": "Intervalo de actualización (minutos)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active_remote_charge": {
+        "name": "Carga remota activa"
+      }
+    },
+    "sensor": {
+      "enabled_networks": {
+        "name": "Redes habilitadas"
+      },
+      "card_status": {
+        "name": "Estado de tarjeta"
+      },
+      "energy_today": {
+        "name": "Energía hoy"
+      },
+      "energy_month": {
+        "name": "Energía mes"
+      },
+      "energy_year": {
+        "name": "Energía año"
+      },
+      "cost_today": {
+        "name": "Costo hoy"
+      },
+      "cost_month": {
+        "name": "Costo mes"
+      },
+      "cost_year": {
+        "name": "Costo año"
+      },
+      "renewable_month": {
+        "name": "Energía renovable mes"
+      },
+      "renewable_year": {
+        "name": "Energía renovable año"
+      }
+    }
+  },
+  "services": {
+    "get_energy_summary": {
+      "name": "Consultar consumo de energía",
+      "description": "Consulta la energía cargada en vía pública (kWh), el porcentaje renovable y el costo facturado (UYU) en UTE Mueve para un rango de fechas.",
+      "fields": {
+        "start_date": {
+          "name": "Fecha de inicio",
+          "description": "Inicio del rango en formato AAAA-MM-DD (o AAAA-MM-DDTHH:MM:SS)."
+        },
+        "end_date": {
+          "name": "Fecha de fin",
+          "description": "Fin del rango en formato AAAA-MM-DD (o AAAA-MM-DDTHH:MM:SS)."
+        },
+        "card_ids": {
+          "name": "Tarjetas RFID",
+          "description": "Lista opcional de códigos de tarjeta RFID de tu cuenta. Si se omite, consulta todas tus tarjetas."
+        },
+        "config_entry_id": {
+          "name": "Cuenta configurada",
+          "description": "ID opcional de la cuenta cuando tenés más de una cuenta UTE Mueve configurada."
+        }
+      }
+    },
+    "find_nearest_station": {
+      "name": "Buscar estación cercana",
+      "description": "Encuentra el cargador público de UTE Mueve más cercano a las coordenadas GPS indicadas usando el catálogo público cacheado.",
+      "fields": {
+        "latitude": {
+          "name": "Latitud",
+          "description": "Latitud WGS84 en grados decimales."
+        },
+        "longitude": {
+          "name": "Longitud",
+          "description": "Longitud WGS84 en grados decimales."
+        },
+        "max_distance_m": {
+          "name": "Distancia máxima (m)",
+          "description": "Radio máximo de búsqueda en metros."
+        },
+        "force_refresh": {
+          "name": "Forzar actualización",
+          "description": "Fuerza refrescar el catálogo de estaciones desde UTE (sujeto a una pausa mínima de 5 minutos)."
+        },
+        "config_entry_id": {
+          "name": "Cuenta configurada",
+          "description": "ID opcional de la cuenta cuando tenés más de una cuenta UTE Mueve configurada."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Falló la autenticación con UTE Mueve. Reautenticá la integración."
+    },
+    "rate_limited": {
+      "message": "Se alcanzó el límite de consultas de UTE Mueve. Se reintentará automáticamente luego de la pausa."
+    },
+    "update_failed": {
+      "message": "Error de comunicación con UTE Mueve: {error}"
+    },
+    "no_loaded_entry": {
+      "message": "No hay ninguna instancia de UTE Mueve cargada."
+    },
+    "entry_not_found": {
+      "message": "No se encontró la cuenta UTE Mueve {entry_id} o no está cargada."
+    },
+    "multiple_entries": {
+      "message": "Hay varias cuentas UTE Mueve configuradas; especificá 'config_entry_id'."
+    },
+    "invalid_card_ids": {
+      "message": "Una o más tarjetas RFID solicitadas no pertenecen a esta cuenta: {card_ids}"
+    },
+    "no_cards": {
+      "message": "No hay tarjetas RFID registradas en esta cuenta UTE Mueve."
+    },
+    "invalid_date_range": {
+      "message": "'start_date' debe ser anterior o igual a 'end_date'."
+    },
+    "date_range_too_large": {
+      "message": "El rango solicitado supera el máximo permitido de {max_days} días."
+    },
+    "energy_query_failed": {
+      "message": "Error al consultar consumo en UTE Mueve: {error}"
+    },
+    "station_query_failed": {
+      "message": "Error al consultar el catálogo de estaciones UTE Mueve: {error}"
+    }
+  }
+}
