@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/ute_mueve/brand/icon.png" alt="UTE Mueve for Home Assistant" width="128" />
+</p>
+
 # UTE Mueve for Home Assistant
 
 [![HACS Validation](https://github.com/mfbarcelo/ha-ute-mueve/actions/workflows/validate.yml/badge.svg)](https://github.com/mfbarcelo/ha-ute-mueve/actions/workflows/validate.yml)
