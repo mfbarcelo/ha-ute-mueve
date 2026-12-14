@@ -429,7 +429,7 @@ class TestUteMueveApiClient(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(count2, 1)
 
         # Expire cooldown, simulate empty response -> preserves previous valid cache!
-        client._stations_cached_at = 0.0
+        client._stations_cached_at = time.monotonic() - 400.0
         st3, _, count3 = await client.async_find_nearest_station(
             -34.8852, -56.1952, max_distance_m=500.0, force_refresh=True
         )
