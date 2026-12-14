@@ -22,7 +22,7 @@ def hash_ci(raw: str) -> str:
     anonymization. Entity and device registry IDs should use ``entry.entry_id``.
     """
     digits = normalize_ci(raw)
-    return hashlib.sha256(f"ute_mueve:{digits}".encode("utf-8")).hexdigest()[:24]
+    return hashlib.sha256(f"ute_mueve:{digits}".encode()).hexdigest()[:24]
 
 
 def is_valid_uruguayan_ci(raw: str) -> bool:
