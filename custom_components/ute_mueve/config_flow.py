@@ -73,7 +73,7 @@ PASSWORD_SCHEMA = vol.Schema(
 )
 
 
-class UteMueveConfigFlow(ConfigFlow, domain=DOMAIN):
+class UteMueveConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """Handle a config flow for UTE Mueve."""
 
     VERSION = 1

@@ -764,7 +764,8 @@ class UteMueveApiClient:
         for item in raw_items:
             if not isinstance(item, dict) or item.get("accountId") is None:
                 continue
-            card_data = item.get("cardData") if isinstance(item.get("cardData"), list) else []
+            raw_card_data = item.get("cardData")
+            card_data = raw_card_data if isinstance(raw_card_data, list) else []
             card_ids = tuple(
                 str(c["cardId"]).strip()
                 for c in card_data
